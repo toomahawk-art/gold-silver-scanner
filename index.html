@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold & Silver Scanner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101713;color:#f1f5ef;font-family:Arial,sans-serif;padding:18px}
+header{font-size:24px;font-weight:bold;color:#c9ef55;margin:12px 0 5px}
+.sub{color:#9eaa9f;margin-bottom:22px}
+.card{background:#1c2821;border:1px solid #344438;border-radius:15px;padding:17px;margin:13px 0}
+.tabs, .periods{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#344438;color:white;border:0;border-radius:10px;padding:12px 16px;font-size:15px}
+button.active{background:#c9ef55;color:#142014;font-weight:bold}
+.price{font-size:32px;font-weight:bold;margin:12px 0}
+.green{color:#a9e56b}
+.yellow{color:#c9ef55}
+.small{font-size:13px;color:#aab5aa}
+canvas{width:100%;height:180px}
+h3{margin-top:0;color:#c9ef55}
+</style>
+</head>
+<body>
+<header>GOLD & SILVER SCANNER</header>
+<div class="sub">Analytika trhu · Verze 0.1</div>
+
+<div class="tabs">
+<button id="gold" class="active" onclick="choose('GOLD')">GOLD</button>
+<button id="silver" onclick="choose('SILVER')">SILVER</button>
+</div>
+
+<div class="card">
+<div class="small">DEMONSTRAČNÍ CENA</div>
+<div class="price" id="price">3 652,79 USD</div>
+<div class="yellow" id="symbol">GOLD</div>
+<div class="small">Nejde o živou tržní kotaci.</div>
+</div>
+
+<div class="card">
+<h3>Cenový graf</h3>
+<canvas id="chart"></canvas>
+<div class="periods">
+<button class="active" onclick="period(this,'5 MIN')">5 min</button>
+<button onclick="period(this,'15 MIN')">15 min</button>
+<button onclick="period(this,'1 H')">1 h</button>
+<button onclick="period(this,'4 H')">4 h</button>
+</div>
+<p class="small" id="period">Časový rámec: 5 MIN</p>
+</div>
+
+<div class="card">
+<h3>Analytika</h3>
+<p>RSI: připraveno k výpočtu</p>
+<p>MACD: připraveno k výpočtu</p>
+<p>Trend: čeká na cenová data</p>
+<p>Signály: zatím bez vyhodnocení</p>
+</div>
+
+<div class="card">
+<h3>Upozornění</h3>
+<p>Po připojení datového zdroje zde budou zajímavé tržní situace.</p>
+</div>
+
+<div class="card">
+<h3>Gold & Silver Scanner</h3>
+<div class="small">Verze 0.1 · Analytika bez automatického obchodování</div>
+</div>
+
+<script>
+let current='GOLD';
+function choose(s){
+ current=s;
+ document.getElementById('gold').classList.toggle('active',s==='GOLD');
+ document.getElementById('silver').classList.toggle('active',s==='SILVER');
+ document.getElementById('symbol').textContent=s;
+ document.getElementById('price').textContent=s==='GOLD'?'3 652,79 USD':'43,698 USD';
+ draw();
+}
+function period(btn,p){
+ document.querySelectorAll('.periods button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('period').textContent='Časový rámec: '+p;
+}
+function draw(){
+ let c=document.getElementById('chart'),x=c.getContext('2d');
+ c.width=c.clientWidth*devicePixelRatio;
+ c.height=180*devicePixelRatio;
+ x.scale(devicePixelRatio,devicePixelRatio);
+ let w=c.clientWidth,h=180;
+ x.strokeStyle='#344438';x.lineWidth=1;
+ for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,h*i/5);x.lineTo(w,h*i/5);x.stroke();}
+ x.strokeStyle='#c9ef55';x.lineWidth=2;x.beginPath();
+ let vals=[.65,.59,.68,.48,.54,.39,.47,.35,.44,.30,.37,.24,.32,.18,.27,.12,.20,.15,.24,.10];
+ vals.forEach((v,i)=>{let px=i*w/(vals.length-1),py=v*h;if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});
+ x.stroke();
+}
+draw();
+window.addEventListener('resize',draw);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>/body>
+</html>

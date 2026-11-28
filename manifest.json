@@ -1,0 +1,11 @@
+
+{
+  "name": "Gold & Silver Scanner",
+  "short_name": "Gold Scanner",
+  "description": "Analytika trhu se zlatem a stříbrem",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101713",
+  "theme_color": "#101713",
+  "orientation": "portrait"
+}
