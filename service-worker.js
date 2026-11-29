@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gold-silver-scanner-v1';
+const CACHE_NAME = 'gold-silver-scanner-v2';
 const FILES_TO_CACHE = [
   './',
   './index.html',
